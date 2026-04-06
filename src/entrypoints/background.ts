@@ -1,3 +1,5 @@
+/// <reference types="chrome" />
+
 import { defineBackground } from 'wxt/sandbox';
 import { createReconcileAlarm } from '../lib/browser/groups';
 import { createReconciler } from '../lib/grouping/reconciler';
