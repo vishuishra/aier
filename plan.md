@@ -1,4 +1,4 @@
-﻿# Smart Tab Organizer - Development Roadmap
+# Smart Tab Organizer - Development Roadmap
 
 > **Stack:** WXT + TypeScript + React 19 + Tailwind v4 + Zustand + Dexie + Zod  
 > **Target:** Chrome + Edge (v1) — Firefox planned for v2  
@@ -6,7 +6,7 @@
 
 ---
 
-## 📦 Phase 0: Project Setup & Scaffold
+## Phase 0: Project Setup & Scaffold
 
 **Goal:** Get the development environment ready and extension loading in browser
 
@@ -36,13 +36,13 @@
 
 ---
 
-## 🔍 Phase 1: Domain Parsing & Normalization
+## Phase 1: Domain Parsing & Normalization
 
 **Goal:** Build the core domain extraction logic with tests
 
 ### Implementation
 - [x] Create `lib/domain/parser.ts` for URL parsing
-- [x] Implement eTLD+1 extraction (e.g., `mail.google.com` → `google.com`)
+- [x] Implement eTLD+1 extraction (e.g., `mail.google.com` -> `google.com`)
 - [x] Handle special URLs: `chrome://`, `about:blank`, `file://`, extension pages
 - [x] Create domain grouping key generator
 - [x] Add display name formatter for domain keys
@@ -66,7 +66,7 @@
 
 ---
 
-## 🎯 Phase 2: Grouping Engine (Core Logic)
+## Phase 2: Grouping Engine (Core Logic)
 
 **Goal:** Pure grouping functions that decide how tabs should be organized
 
@@ -97,7 +97,7 @@
 
 ---
 
-## 🔄 Phase 3: Browser API Integration
+## Phase 3: Browser API Integration
 
 **Goal:** Connect grouping logic to real Chrome tab events
 
@@ -110,16 +110,16 @@
 - [x] Query tabs by window efficiently
 
 ### Event Listeners
-- [x] Listen to `tabs.onCreated` → queue reconciliation
-- [x] Listen to `tabs.onUpdated` → queue reconciliation (URL changes)
-- [x] Listen to `tabs.onRemoved` → cleanup tracking
-- [x] Listen to `runtime.onInstalled` → initial setup
+- [x] Listen to `tabs.onCreated` -> queue reconciliation
+- [x] Listen to `tabs.onUpdated` -> queue reconciliation (URL changes)
+- [x] Listen to `tabs.onRemoved` -> cleanup tracking
+- [x] Listen to `runtime.onInstalled` -> initial setup
 - [x] Add periodic reconciliation via `alarms` API (optional)
 
 ### Testing
-- [x] Manual test: Open 5 tabs from same domain → verify they group
-- [x] Manual test: Open tab from different domain → verify new group
-- [x] Manual test: Change tab URL → verify it regroups
+- [x] Manual test: Open 5 tabs from same domain -> verify they group
+- [x] Manual test: Open tab from different domain -> verify new group
+- [x] Manual test: Change tab URL -> verify it regroups
 
 ### Verification
 - [x] Tabs group automatically as you browse
@@ -128,49 +128,49 @@
 
 ---
 
-## 💾 Phase 4: Persistence & Storage
+## Phase 4: Persistence & Storage
 
 **Goal:** Store custom labels and settings, survive restarts
 
 ### Schema Design
-- [ ] Define Zod schema for settings (`lib/storage/schemas.ts`)
-- [ ] Define Zod schema for custom labels
-- [ ] Define Zod schema for domain rules
-- [ ] Create storage migration system
+- [x] Define Zod schema for settings (`lib/storage/schemas.ts`)
+- [x] Define Zod schema for custom labels
+- [x] Define Zod schema for domain rules
+- [x] Create storage migration system
 
 ### Sync Storage Implementation
-- [ ] Create `lib/storage/sync.ts` wrapper
-- [ ] Store user preferences (grouping mode, thresholds)
-- [ ] Store custom group labels by domain key
-- [ ] Store protected domains list
-- [ ] Add storage quota monitoring
+- [x] Create `lib/storage/sync.ts` wrapper
+- [x] Store user preferences (grouping mode, thresholds)
+- [x] Store custom group labels by domain key
+- [x] Store protected domains list
+- [x] Add storage quota monitoring
 
 ### Local Storage Implementation
-- [ ] Set up Dexie database (`lib/db/index.ts`)
-- [ ] Create `tabSnapshots` table for activity tracking
-- [ ] Create `domainStats` table for usage patterns
-- [ ] Create `restoreEvents` table for crash recovery
+- [x] Set up Dexie database (`lib/db/index.ts`)
+- [x] Create `tabSnapshots` table for activity tracking
+- [x] Create `domainStats` table for usage patterns
+- [x] Create `restoreEvents` table for crash recovery
 
 ### Testing
-- [ ] Test settings save and load
-- [ ] Test label persistence across extension reload
-- [ ] Test storage migration on schema changes
+- [x] Test settings save and load
+- [x] Test label persistence across extension reload
+- [x] Test storage migration on schema changes
 
 ### Verification
-- [ ] Settings persist after browser restart
-- [ ] Custom group names don't disappear
-- [ ] Storage usage stays within quotas
+- [x] Settings persist after browser restart
+- [x] Custom group names don't disappear
+- [x] Storage usage stays within quotas
 
 ---
 
-## 🏷️ Phase 5: Custom Naming & Title Restoration
+## Phase 5: Custom Naming & Title Restoration
 
 **Goal:** User-renamed groups stay named correctly after restart/crash
 
 ### Implementation
 - [ ] Create `lib/naming/manager.ts`
 - [ ] Store custom label when user renames group
-- [ ] Map domain key → custom label
+- [ ] Map domain key -> custom label
 - [ ] Restore custom label during reconciliation
 - [ ] Add "lock name" feature (prevents auto-rename)
 - [ ] Detect when browser auto-renames groups
@@ -181,8 +181,8 @@
 - [ ] Save user renames immediately
 
 ### Testing
-- [ ] Rename group to "Work" → reload extension → verify name persists
-- [ ] Restart browser → verify custom names restore
+- [ ] Rename group to "Work" -> reload extension -> verify name persists
+- [ ] Restart browser -> verify custom names restore
 - [ ] Test multiple windows with same domain
 
 ### Verification
@@ -192,7 +192,7 @@
 
 ---
 
-## ⚙️ Phase 6: Rules Engine
+## Phase 6: Rules Engine
 
 **Goal:** Let users customize behavior per domain
 
@@ -219,13 +219,13 @@
 - [ ] Test rule precedence
 
 ### Verification
-- [ ] Rule for `github.com → "Dev"` works
+- [ ] Rule for `github.com -> "Dev"` works
 - [ ] Excluded domains don't get grouped
 - [ ] Protected domains don't appear in cleaner suggestions
 
 ---
 
-## 🎨 Phase 7: Dashboard UI (MVP)
+## Phase 7: Dashboard UI (MVP)
 
 **Goal:** Build the main user interface for managing tabs and groups
 
@@ -272,7 +272,7 @@
 
 ---
 
-## 🧹 Phase 8: Smart Cleaner (MVP)
+## Phase 8: Smart Cleaner (MVP)
 
 **Goal:** Suggest stale tabs for cleanup, non-destructively
 
@@ -315,7 +315,7 @@
 
 ---
 
-## 🔧 Phase 9: Session Repair & Restore
+## Phase 9: Session Repair & Restore
 
 **Goal:** Rebuild correct grouping after browser restart/crash
 
@@ -337,9 +337,9 @@
 - [ ] Show restore history/logs
 
 ### Testing
-- [ ] Restart browser with 20+ tabs → verify regrouping
-- [ ] Crash Chrome → reopen → verify recovery
-- [ ] Update extension → verify no data loss
+- [ ] Restart browser with 20+ tabs -> verify regrouping
+- [ ] Crash Chrome -> reopen -> verify recovery
+- [ ] Update extension -> verify no data loss
 
 ### Verification
 - [ ] Groups are recreated correctly after restart
@@ -348,7 +348,7 @@
 
 ---
 
-## ✅ Phase 10: Testing & Quality
+## Phase 10: Testing & Quality
 
 **Goal:** Achieve stability across browsers and edge cases
 
@@ -360,11 +360,11 @@
 - [ ] Storage migrations: version upgrades tested
 
 ### Integration Tests (Playwright)
-- [ ] Open tabs → verify grouping happens
-- [ ] Rename group → reload → verify name persists
-- [ ] Create rule → verify it applies
-- [ ] Trigger cleaner → verify suggestions appear
-- [ ] Restore session → verify recovery
+- [ ] Open tabs -> verify grouping happens
+- [ ] Rename group -> reload -> verify name persists
+- [ ] Create rule -> verify it applies
+- [ ] Trigger cleaner -> verify suggestions appear
+- [ ] Restore session -> verify recovery
 
 ### Browser Compatibility
 - [ ] Test in Chrome (latest stable)
@@ -389,7 +389,7 @@
 
 ---
 
-## 📦 Phase 11: Packaging & Store Prep
+## Phase 11: Packaging & Store Prep
 
 **Goal:** Prepare for first public release
 
@@ -428,7 +428,7 @@
 
 ---
 
-## 🚀 Phase 12: Store Submission
+## Phase 12: Store Submission
 
 **Goal:** Go live on Chrome and Edge stores (Firefox planned for v2)
 
@@ -464,7 +464,7 @@
 
 ---
 
-## 🎯 Post-MVP Enhancements (Future)
+## Post-MVP Enhancements (Future)
 
 Ideas for later versions:
 
@@ -481,7 +481,7 @@ Ideas for later versions:
 
 ---
 
-## 📊 Success Metrics
+## Success Metrics
 
 Track these to measure product success:
 
@@ -495,23 +495,23 @@ Track these to measure product success:
 
 ---
 
-## 💡 Key Architecture Decisions
+## Key Architecture Decisions
 
 1. **Derive groups from domain rules, not from browser group IDs**  
-   → Enables recovery after crashes/restarts
+   -> Enables recovery after crashes/restarts
 
 2. **Queue reconciliation, don't regroup on every event**  
-   → Prevents UI flicker and API storms
+   -> Prevents UI flicker and API storms
 
 3. **Store only lightweight settings in sync storage**  
-   → Avoids quota issues, keeps sync fast
+   -> Avoids quota issues, keeps sync fast
 
 4. **Start cleaner in suggestion mode, not auto-close**  
-   → Builds user trust before automation
+   -> Builds user trust before automation
 
 5. **Keep grouping logic pure and testable**  
-   → Makes debugging easier, enables confidence in changes
+   -> Makes debugging easier, enables confidence in changes
 
 ---
 
-**Status:** Ready for Phase 0 ðŸš€
+**Status:** Phase 4 complete. Ready for Phase 5.

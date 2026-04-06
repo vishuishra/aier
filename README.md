@@ -110,8 +110,9 @@ After building, artifacts are generated in:
 
 ## Current Project Status
 
-- Phase 0 to Phase 3 implementation completed in plan.md
-- Domain parsing, grouping engine, browser integration, and verification tests are in place
+- Phases 0 through 4 implementation completed (see plan.md)
+- Domain parsing, grouping engine, browser integration, persistence/storage, and verification tests are in place
+- 45 unit tests passing across 6 test files
 
 ## Troubleshooting
 
