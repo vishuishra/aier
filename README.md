@@ -1,4 +1,4 @@
-# Smart Tab Organizer
+# Aier - The Smart Tab Organizer
 
 Smart Tab Organizer is a Chrome/Edge extension that groups tabs by domain (eTLD+1), keeps grouping logic deterministic, and lays the foundation for persistent naming and smart cleanup workflows.
 
