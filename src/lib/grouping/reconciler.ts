@@ -1,6 +1,7 @@
 import { analyzeTabs } from './engine';
 import { applyGroupingPlan } from './apply';
 import { queryTabs, queryTabsByWindow } from '../browser/tabs';
+import { loadDomainRules } from '../storage/sync';
 import type { GroupingOptions, TabInput } from '../../types';
 
 const ALL_WINDOWS = -1;
@@ -51,11 +52,18 @@ export function createReconciler(options: ReconcilerOptions = {}): Reconciler {
         return;
       }
 
+      // Load domain rules once per reconciliation pass
+      const domainRules = await loadDomainRules();
+      const effectiveOptions: GroupingOptions = {
+        ...options.groupingOptions,
+        domainRules,
+      };
+
       if (windowsToProcess.includes(ALL_WINDOWS)) {
         const allTabs = await queryTabs({});
         const tabsByWindow = groupTabsByWindow(allTabs);
         for (const [, windowTabs] of tabsByWindow) {
-          const plan = analyzeTabs(windowTabs, options.groupingOptions);
+          const plan = analyzeTabs(windowTabs, effectiveOptions);
           await applyGroupingPlan(plan, windowTabs);
         }
         return;
@@ -63,7 +71,7 @@ export function createReconciler(options: ReconcilerOptions = {}): Reconciler {
 
       for (const windowId of windowsToProcess.sort((a, b) => a - b)) {
         const windowTabs = await queryTabsByWindow(windowId);
-        const plan = analyzeTabs(windowTabs, options.groupingOptions);
+        const plan = analyzeTabs(windowTabs, effectiveOptions);
         await applyGroupingPlan(plan, windowTabs);
       }
     } catch (error) {

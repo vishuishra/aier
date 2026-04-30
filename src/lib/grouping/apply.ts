@@ -1,5 +1,6 @@
 import { updateGroupTitle } from '../browser/groups';
 import { groupTabs, ungroupTabs } from '../browser/tabs';
+import { resolveGroupTitle, markExtensionRename } from '../naming/manager';
 import type { GroupingPlan, TabInput } from '../../types';
 
 const UNGROUPED_TAB_GROUP_ID = -1;
@@ -32,8 +33,14 @@ export async function applyGroupingPlan(plan: GroupingPlan, tabs: TabInput[]): P
     }
   }
 
+  // Track which Chrome group IDs have been claimed by an intent.
+  // Prevents a tab that changed domains from "stealing" its old group
+  // for the new domain's intent.
+  const claimedGroups = new Set<number>();
+
   for (const intent of plan.groupIntents) {
-    const existingGroupIds = getExistingGroupIds(intent.tabIds, tabsById);
+    const existingGroupIds = getExistingGroupIds(intent.tabIds, tabsById)
+      .filter((gid) => !claimedGroups.has(gid));
 
     const targetGroupId =
       existingGroupIds.length > 0
@@ -43,6 +50,8 @@ export async function applyGroupingPlan(plan: GroupingPlan, tabs: TabInput[]): P
     if (targetGroupId === null) {
       continue;
     }
+
+    claimedGroups.add(targetGroupId);
 
     const tabsNeedingMove: number[] = [];
     for (const tabId of intent.tabIds) {
@@ -62,7 +71,12 @@ export async function applyGroupingPlan(plan: GroupingPlan, tabs: TabInput[]): P
       }
     }
 
-    await updateGroupTitle(targetGroupId, intent.title);
+    // Rule custom labels take priority over naming manager labels
+    const resolvedTitle = intent.ruleCustomLabel
+      ? intent.ruleCustomLabel
+      : await resolveGroupTitle(intent.domainKey, intent.title);
+    markExtensionRename(targetGroupId);
+    await updateGroupTitle(targetGroupId, resolvedTitle);
 
     if (existingGroupIds.length > 1) {
       const mergeGroupIds = existingGroupIds.slice(1);

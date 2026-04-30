@@ -1,5 +1,7 @@
 import { normalizeDomain } from '../domain/parser';
+import { resolveEffectForTab } from '../rules/engine';
 import type { GroupingOptions, GroupingPlan, TabGroupIntent, TabInput } from '../../types';
+import type { DomainRulesList } from '../storage/schemas';
 
 const UNGROUPED_TAB_GROUP_ID = -1;
 
@@ -35,9 +37,12 @@ function buildBucketKey(windowId: number, domainKey: string): string {
 
 export function analyzeTabs(tabs: TabInput[], options?: GroupingOptions): GroupingPlan {
   const normalizedOptions = normalizeOptions(options);
+  const rules: DomainRulesList = options?.domainRules ?? [];
   const skippedTabIds: number[] = [];
   const tabsToUngroup = new Set<number>();
   const buckets = new Map<string, CandidateTab[]>();
+  // Track rule-based custom labels per bucket key so we can attach them to intents
+  const bucketRuleLabels = new Map<string, string>();
 
   for (const tab of tabs) {
     const currentGroupId = tabGroupId(tab);
@@ -58,14 +63,35 @@ export function analyzeTabs(tabs: TabInput[], options?: GroupingOptions): Groupi
       continue;
     }
 
-    const normalizedDomain = normalizeDomain(tab.url, normalizedOptions.mode);
-    if (!normalizedDomain) {
+    // First pass: normalize with the global mode to get a domain key for rule lookup
+    const prelimDomain = normalizeDomain(tab.url, normalizedOptions.mode);
+    if (!prelimDomain) {
       skippedTabIds.push(tab.id);
       if (currentGroupId !== UNGROUPED_TAB_GROUP_ID) {
         tabsToUngroup.add(tab.id);
       }
       continue;
     }
+
+    // Check rules for this domain (against both hostname and domain key)
+    const effect = rules.length > 0
+      ? resolveEffectForTab(prelimDomain.hostname, prelimDomain.key, rules)
+      : null;
+
+    // Excluded domains are skipped and ungrouped
+    if (effect?.excluded) {
+      skippedTabIds.push(tab.id);
+      if (currentGroupId !== UNGROUPED_TAB_GROUP_ID) {
+        tabsToUngroup.add(tab.id);
+      }
+      continue;
+    }
+
+    // If the rule overrides grouping mode, re-normalize with the per-domain mode
+    const effectiveMode = effect?.groupingMode ?? normalizedOptions.mode;
+    const normalizedDomain = effectiveMode !== normalizedOptions.mode
+      ? normalizeDomain(tab.url, effectiveMode) ?? prelimDomain
+      : prelimDomain;
 
     const bucketKey = buildBucketKey(tab.windowId, normalizedDomain.key);
     const candidateTab: CandidateTab = {
@@ -75,6 +101,11 @@ export function analyzeTabs(tabs: TabInput[], options?: GroupingOptions): Groupi
       displayName: normalizedDomain.displayName,
       groupId: currentGroupId,
     };
+
+    // Store rule custom label for the bucket (first match wins per bucket)
+    if (effect?.customLabel && !bucketRuleLabels.has(bucketKey)) {
+      bucketRuleLabels.set(bucketKey, effect.customLabel);
+    }
 
     const existing = buckets.get(bucketKey);
     if (existing) {
@@ -86,7 +117,7 @@ export function analyzeTabs(tabs: TabInput[], options?: GroupingOptions): Groupi
 
   const groupIntents: TabGroupIntent[] = [];
 
-  for (const [, bucketTabs] of buckets) {
+  for (const [bucketKey, bucketTabs] of buckets) {
     const sortedBucketTabs = [...bucketTabs].sort((a, b) => a.id - b.id);
     if (sortedBucketTabs.length < normalizedOptions.minTabsPerGroup) {
       for (const tab of sortedBucketTabs) {
@@ -102,13 +133,21 @@ export function analyzeTabs(tabs: TabInput[], options?: GroupingOptions): Groupi
       .filter((tab) => tab.groupId === UNGROUPED_TAB_GROUP_ID)
       .map((tab) => tab.id);
 
-    groupIntents.push({
+    const ruleLabel = bucketRuleLabels.get(bucketKey);
+
+    const intent: TabGroupIntent = {
       windowId: sortedBucketTabs[0].windowId,
       domainKey: sortedBucketTabs[0].domainKey,
-      title: sortedBucketTabs[0].displayName,
+      title: ruleLabel ?? sortedBucketTabs[0].displayName,
       tabIds,
       tabsToGroup,
-    });
+    };
+
+    if (ruleLabel) {
+      intent.ruleCustomLabel = ruleLabel;
+    }
+
+    groupIntents.push(intent);
   }
 
   groupIntents.sort((a, b) => {

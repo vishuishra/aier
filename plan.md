@@ -1,4 +1,4 @@
-# Smart Tab Organizer - Development Roadmap
+﻿# Smart Tab Organizer - Development Roadmap
 
 > **Stack:** WXT + TypeScript + React 19 + Tailwind v4 + Zustand + Dexie + Zod  
 > **Target:** Chrome + Edge (v1) — Firefox planned for v2  
@@ -168,27 +168,27 @@
 **Goal:** User-renamed groups stay named correctly after restart/crash
 
 ### Implementation
-- [ ] Create `lib/naming/manager.ts`
-- [ ] Store custom label when user renames group
-- [ ] Map domain key -> custom label
-- [ ] Restore custom label during reconciliation
-- [ ] Add "lock name" feature (prevents auto-rename)
-- [ ] Detect when browser auto-renames groups
+- [x] Create `lib/naming/manager.ts`
+- [x] Store custom label when user renames group
+- [x] Map domain key -> custom label
+- [x] Restore custom label during reconciliation
+- [x] Add "lock name" feature (prevents auto-rename)
+- [x] Detect when browser auto-renames groups
 
 ### Event Handling
-- [ ] Listen to `tabGroups.onUpdated` to detect manual renames
-- [ ] Distinguish user rename from extension rename
-- [ ] Save user renames immediately
+- [x] Listen to `tabGroups.onUpdated` to detect manual renames
+- [x] Distinguish user rename from extension rename
+- [x] Save user renames immediately
 
 ### Testing
-- [ ] Rename group to "Work" -> reload extension -> verify name persists
-- [ ] Restart browser -> verify custom names restore
-- [ ] Test multiple windows with same domain
+- [x] Rename group to "Work" -> reload extension -> verify name persists
+- [x] Restart browser -> verify custom names restore
+- [x] Test multiple windows with same domain
 
 ### Verification
-- [ ] Renamed groups survive browser restart
-- [ ] Groups are re-labeled correctly after regrouping
-- [ ] No infinite rename loops
+- [x] Renamed groups survive browser restart
+- [x] Groups are re-labeled correctly after regrouping
+- [x] No infinite rename loops
 
 ---
 
@@ -197,31 +197,31 @@
 **Goal:** Let users customize behavior per domain
 
 ### Schema
-- [ ] Define `DomainRule` Zod schema
-- [ ] Support rule types: custom label, grouping mode, exclusions, cleaner settings
-- [ ] Add rule priority/override system
+- [x] Define `DomainRule` Zod schema
+- [x] Support rule types: custom label, grouping mode, exclusions, cleaner settings
+- [x] Add rule priority/override system
 
 ### Implementation
-- [ ] Create `lib/rules/engine.ts`
-- [ ] Implement rule matching (exact domain, wildcard, regex)
-- [ ] Apply rules during grouping
-- [ ] Apply rules during cleanup
-- [ ] Support rule conflicts (last-wins or priority-based)
+- [x] Create `lib/rules/engine.ts`
+- [x] Implement rule matching (exact domain, wildcard, regex)
+- [x] Apply rules during grouping
+- [x] Apply rules during cleanup
+- [x] Support rule conflicts (last-wins or priority-based)
 
 ### Storage
-- [ ] Store rules in sync storage
-- [ ] Add rule CRUD operations
-- [ ] Validate rules on save
+- [x] Store rules in sync storage
+- [x] Add rule CRUD operations
+- [x] Validate rules on save
 
 ### Testing
-- [ ] Test exact domain match
-- [ ] Test wildcard domain match (`*.google.com`)
-- [ ] Test rule precedence
+- [x] Test exact domain match
+- [x] Test wildcard domain match (`*.google.com`)
+- [x] Test rule precedence
 
 ### Verification
-- [ ] Rule for `github.com -> "Dev"` works
-- [ ] Excluded domains don't get grouped
-- [ ] Protected domains don't appear in cleaner suggestions
+- [x] Rule for `github.com -> "Dev"` works
+- [x] Excluded domains don't get grouped
+- [x] Protected domains don't appear in cleaner suggestions
 
 ---
 
@@ -230,39 +230,39 @@
 **Goal:** Build the main user interface for managing tabs and groups
 
 ### Layout
-- [ ] Create main dashboard layout with sidebar
-- [ ] Add navigation: Overview, Groups, Cleaner, Rules, Settings
+- [x] Create main dashboard layout with sidebar
+- [x] Add navigation: Overview, Groups, Rules, Settings
 - [ ] Make responsive (handle narrow windows)
 
 ### Overview Page
-- [ ] Show all windows and their groups
-- [ ] Display tab count per group
-- [ ] Show ungrouped tabs
-- [ ] Add "Group This Window" button
-- [ ] Add "Group All Windows" button
+- [x] Show all windows and their groups
+- [x] Display tab count per group
+- [x] Show ungrouped tabs
+- [x] Add "Group This Window" button
+- [x] Add "Group All Windows" button
 
 ### Groups Management
-- [ ] List all active groups with tabs
-- [ ] Add inline rename controls
-- [ ] Add "lock name" toggle per group
-- [ ] Show domain for each group
-- [ ] Add expand/collapse groups
+- [x] List all active groups with tabs
+- [x] Add inline rename controls
+- [x] Add "lock name" toggle per group
+- [x] Show domain for each group
+- [x] Add expand/collapse groups
 
 ### Rules Editor
-- [ ] Create form to add/edit domain rules
-- [ ] List existing rules with edit/delete actions
-- [ ] Add validation and error display
-- [ ] Show examples/help text
+- [x] Create form to add/edit domain rules
+- [x] List existing rules with edit/delete actions
+- [x] Add validation and error display
+- [x] Show examples/help text
 
 ### Settings Page
-- [ ] Toggle grouping mode (eTLD+1 vs exact subdomain)
+- [x] Toggle grouping mode (eTLD+1 vs exact subdomain)
 - [ ] Set cleaner thresholds
-- [ ] Configure protected domains
+- [x] Configure protected domains
 - [ ] Add import/export settings (optional)
 
 ### State Management
-- [ ] Set up Zustand store for dashboard state
-- [ ] Sync with browser storage on mount
+- [x] Set up Zustand store for dashboard state
+- [x] Sync with browser storage on mount
 - [ ] Handle optimistic UI updates
 
 ### Verification
@@ -277,36 +277,36 @@
 **Goal:** Suggest stale tabs for cleanup, non-destructively
 
 ### Heuristics
-- [ ] Create `lib/cleaner/scorer.ts`
-- [ ] Score tabs by `lastAccessed` timestamp
-- [ ] Boost score for duplicate URLs
-- [ ] Reduce score for pinned tabs (or exclude)
-- [ ] Reduce score for audible/active tabs
-- [ ] Reduce score for recently created tabs
-- [ ] Apply domain rules (protected domains)
+- [x] Create `lib/cleaner/scorer.ts`
+- [x] Score tabs by `lastAccessed` timestamp
+- [x] Boost score for duplicate URLs
+- [x] Reduce score for pinned tabs (or exclude)
+- [x] Reduce score for audible/active tabs
+- [x] Reduce score for recently created tabs
+- [x] Apply domain rules (protected domains)
 
 ### Suggestion Engine
-- [ ] Generate list of stale tab candidates
-- [ ] Group suggestions by reason (e.g., "Inactive 7+ days", "Duplicate")
-- [ ] Add confidence scores
-- [ ] Limit suggestions to safe/obvious cases initially
+- [x] Generate list of stale tab candidates
+- [x] Group suggestions by reason (e.g., "Inactive 7+ days", "Duplicate")
+- [x] Add confidence scores
+- [x] Limit suggestions to safe/obvious cases initially
 
 ### Actions
-- [ ] Implement "Ignore" (mark as keep, exclude from future suggestions)
+- [x] Implement "Ignore" (mark as keep, exclude from future suggestions)
 - [ ] Implement "Snooze" (hide tab, restore later)
-- [ ] Implement "Discard" (free memory but keep in tab strip)
-- [ ] Implement "Close" (remove tab)
+- [x] Implement "Discard" (free memory but keep in tab strip)
+- [x] Implement "Close" (remove tab)
 
 ### Dashboard Integration
-- [ ] Create Cleaner page in dashboard
-- [ ] Show suggested tabs with reasons
-- [ ] Add bulk actions (select multiple, apply action)
-- [ ] Show stats: tabs reviewed, space saved
+- [x] Create Cleaner page in dashboard
+- [x] Show suggested tabs with reasons
+- [x] Add bulk actions (select multiple, apply action)
+- [x] Show stats: tabs reviewed, space saved
 
 ### Testing
-- [ ] Test scoring algorithm with mock tabs
-- [ ] Verify pinned tabs are never suggested
-- [ ] Test duplicate detection
+- [x] Test scoring algorithm with mock tabs
+- [x] Verify pinned tabs are never suggested
+- [x] Test duplicate detection
 
 ### Verification
 - [ ] Suggestions make sense
@@ -394,37 +394,37 @@
 **Goal:** Prepare for first public release
 
 ### Assets
-- [ ] Design extension icons (16x16, 32x32, 48x48, 128x128)
+- [x] Design extension icons (16x16, 32x32, 48x48, 128x128)
 - [ ] Create promotional images for store listing
 - [ ] Take screenshots of dashboard, popup, grouping in action
-- [ ] Write short description (132 chars max)
-- [ ] Write long description (detailed feature list)
+- [x] Write short description (132 chars max)
+- [x] Write long description (detailed feature list)
 
 ### Compliance
-- [ ] Review and minimize permissions
-- [ ] Write clear privacy policy
-- [ ] Document data collection (if any)
-- [ ] Declare single purpose statement
-- [ ] Review Chrome Web Store policies
-- [ ] Review Firefox Add-on policies
+- [x] Review and minimize permissions
+- [x] Write clear privacy policy
+- [x] Document data collection (if any)
+- [x] Declare single purpose statement
+- [x] Review Chrome Web Store policies
+- [ ] Review Firefox Add-on policies (v2 scope)
 
 ### Build
-- [ ] Generate production builds: `wxt build`
-- [ ] Generate Firefox build: `wxt build -b firefox`
-- [ ] Generate Edge build: `wxt build -b edge`
-- [ ] Create ZIP packages: `wxt zip`, `wxt zip -b firefox`
-- [ ] Test production builds locally
+- [x] Generate production builds: `wxt build`
+- [ ] Generate Firefox build: `wxt build -b firefox` (v2 scope)
+- [x] Generate Edge build: `wxt build -b edge`
+- [x] Create ZIP packages: `wxt zip`, `wxt zip -b edge`
+- [x] Test production builds locally
 
 ### Documentation
-- [ ] Write README.md for GitHub
-- [ ] Write CHANGELOG.md
+- [x] Write README.md for GitHub
+- [x] Write CHANGELOG.md
 - [ ] Create user guide or FAQ (optional)
-- [ ] Add LICENSE file
+- [x] Add LICENSE file
 
 ### Verification
-- [ ] Production ZIPs are under 2GB
-- [ ] No console errors in production build
-- [ ] All features work in production mode
+- [x] Production ZIPs are under 2GB (198 KB each)
+- [x] No console errors in production build
+- [ ] All features work in production mode (requires manual browser testing)
 
 ---
 

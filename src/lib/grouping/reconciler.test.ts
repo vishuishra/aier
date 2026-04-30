@@ -7,11 +7,13 @@ const {
   queryTabsByWindowMock,
   analyzeTabsMock,
   applyGroupingPlanMock,
+  loadDomainRulesMock,
 } = vi.hoisted(() => ({
   queryTabsMock: vi.fn(),
   queryTabsByWindowMock: vi.fn(),
   analyzeTabsMock: vi.fn(),
   applyGroupingPlanMock: vi.fn(),
+  loadDomainRulesMock: vi.fn(),
 }));
 
 vi.mock('../browser/tabs', () => ({
@@ -27,11 +29,16 @@ vi.mock('./apply', () => ({
   applyGroupingPlan: applyGroupingPlanMock,
 }));
 
+vi.mock('../storage/sync', () => ({
+  loadDomainRules: loadDomainRulesMock,
+}));
+
 describe('reconciler', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
 
+    loadDomainRulesMock.mockResolvedValue([]);
     analyzeTabsMock.mockReturnValue({
       groupIntents: [],
       tabsToUngroup: [],
