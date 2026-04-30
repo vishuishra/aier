@@ -13,6 +13,7 @@ export interface GroupingOptions {
   mode?: GroupingMode;
   skipPinnedTabs?: boolean;
   minTabsPerGroup?: number;
+  domainRules?: import('../lib/storage/schemas').DomainRulesList;
 }
 
 export interface TabGroupIntent {
@@ -21,6 +22,8 @@ export interface TabGroupIntent {
   title: string;
   tabIds: number[];
   tabsToGroup: number[];
+  /** Label override from a matching domain rule, if any */
+  ruleCustomLabel?: string;
 }
 
 export interface GroupingPlan {

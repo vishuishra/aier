@@ -1,6 +1,6 @@
 {
   "name": "smart-tab-organizer",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Domain-first tab grouping with stable group names that survive restarts",
   "private": true,
   "type": "module",
@@ -29,6 +29,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@wxt-dev/module-react": "^1.0.0",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0",
@@ -37,6 +38,11 @@
   "pnpm": {
     "overrides": {
       "@vitejs/plugin-react": "^5.0.0"
-    }
+    },
+    "ignoredBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "spawn-sync"
+    ]
   }
 }

@@ -1,15 +1,31 @@
 # Aier - The Smart Tab Organizer
 
-Smart Tab Organizer is a Chrome/Edge extension that groups tabs by domain (eTLD+1), keeps grouping logic deterministic, and lays the foundation for persistent naming and smart cleanup workflows.
+A Chrome/Edge browser extension that automatically groups tabs by domain, keeps group names across restarts, and suggests stale tabs to close.
+
+## Features
+
+- **Domain-first grouping** -- tabs from the same site are grouped automatically by eTLD+1
+- **Persistent group names** -- custom labels and auto-generated names survive restarts and crashes
+- **Smart cleanup** -- identifies duplicate, old, and idle tabs you might want to close
+- **Custom domain rules** -- pin domains to named groups, isolate them, or exclude them from grouping
+- **Protected domains** -- mark critical sites so they are never suggested for cleanup
+- **Session repair** -- detects and fixes ungrouped, misnamed, or duplicate groups after crashes
+- **Dashboard** -- manage groups, rules, labels, cleanup suggestions, and settings in one place
+- **Badge notifications** -- toolbar icon shows how many stale tabs need attention
 
 ## Tech Stack
 
-- WXT (Manifest V3 extension framework)
-- TypeScript (strict mode)
-- React 19 + Tailwind CSS v4
-- Zustand, Dexie, Zod
-- Vitest + Playwright
-- pnpm
+| Layer | Technology |
+|-------|------------|
+| Framework | WXT (Manifest V3, multi-browser) |
+| Language | TypeScript (strict mode) |
+| UI | React 19 + Tailwind CSS v4 |
+| State | Zustand (dashboard), chrome.storage (persistence) |
+| Local DB | Dexie (IndexedDB wrapper) |
+| Validation | Zod |
+| Unit tests | Vitest |
+| E2E tests | Playwright |
+| Package manager | pnpm |
 
 ## Prerequisites
 
@@ -19,53 +35,27 @@ Smart Tab Organizer is a Chrome/Edge extension that groups tabs by domain (eTLD+
 
 ## Setup
 
-### Windows Setup (PowerShell)
-
 1. Clone the repository and move into the project folder.
 2. Enable Corepack and pnpm:
 
-```powershell
+```bash
 corepack enable
 corepack prepare pnpm@latest --activate
 ```
 
 3. Install dependencies:
 
-```powershell
+```bash
 pnpm install
 ```
 
-If pnpm is not recognized in PowerShell, add your npm global bin path and reopen the terminal:
+On Windows PowerShell, if pnpm is not recognized, add your npm global bin path and reopen the terminal:
 
 ```powershell
 $env:Path += ";$env:APPDATA\npm"
 ```
 
-### macOS Setup (zsh/bash)
-
-1. Clone the repository and move into the project folder.
-2. Enable Corepack and pnpm:
-
-```bash
-corepack enable
-corepack prepare pnpm@latest --activate
-```
-
-3. Install dependencies:
-
-```bash
-pnpm install
-```
-
-If pnpm is still not available, restart the terminal and run:
-
-```bash
-pnpm --version
-```
-
-## Run Commands
-
-Use these commands from the project root.
+## Commands
 
 | Purpose | Command |
 | --- | --- |
@@ -76,53 +66,68 @@ Use these commands from the project root.
 | Create Edge zip | `pnpm zip:edge` |
 | Run unit tests | `pnpm test --run` |
 | Run E2E tests | `pnpm test:e2e` |
+| Generate PNG icons from SVG | `node scripts/generate-icons.mjs` |
 
-## Local Development Flow
+## Loading the Extension
 
-1. Start dev mode:
+1. Run `pnpm dev` to start the dev server.
+2. Open your browser's extension management page:
+   - Chrome: `chrome://extensions`
+   - Edge: `edge://extensions`
+3. Enable Developer mode.
+4. Click **Load unpacked** and select the `.output/chrome-mv3` (or `edge-mv3`) folder.
+
+## Production Build
 
 ```bash
-pnpm dev
+pnpm build       # Chrome
+pnpm build:edge  # Edge
+pnpm zip         # Chrome Web Store zip
+pnpm zip:edge    # Edge Add-ons zip
 ```
 
-2. Load the unpacked extension in your browser.
+Artifacts are generated in `.output/chrome-mv3` and `.output/edge-mv3`.
 
-### Load in Chrome
+## Project Structure
 
-1. Open chrome://extensions
-2. Turn on Developer mode
-3. Click Load unpacked
-4. Select the generated development output folder shown by WXT
+```
+src/
+  entrypoints/
+    background.ts          # Service worker
+    popup/                 # Quick-action popup
+    dashboard/             # Main management UI
+  lib/
+    browser/               # chrome.* API wrappers
+    domain/                # URL parsing, eTLD+1 normalization
+    grouping/              # Pure grouping engine
+    naming/                # Title generation, label persistence
+    rules/                 # Domain rule matching
+    cleaner/               # Stale-tab scoring, suggestions
+    storage/               # Sync/local storage helpers, Zod schemas
+    restore/               # Session repair logic
+  components/              # Shared React components
+  features/                # Feature-scoped UI (groups, rules, cleaner, settings)
+  db/                      # Dexie database setup
+  types/                   # Shared TypeScript types
+```
 
-### Load in Edge
+## Privacy
 
-1. Open edge://extensions
-2. Turn on Developer mode
-3. Click Load unpacked
-4. Select the generated development output folder shown by WXT
+No data is collected or transmitted. All data stays in your browser. See [PRIVACY.md](PRIVACY.md) for details.
 
-## Production Build Artifacts
+## License
 
-After building, artifacts are generated in:
-
-- .output/chrome-mv3
-- .output/edge-mv3
-
-## Current Project Status
-
-- Phases 0 through 4 implementation completed (see plan.md)
-- Domain parsing, grouping engine, browser integration, persistence/storage, and verification tests are in place
-- 45 unit tests passing across 6 test files
+MIT. See [LICENSE](LICENSE).
 
 ## Troubleshooting
 
 ### WXT build fails with duplicate entrypoint name
 
-Do not place test files inside src/entrypoints. Keep tests under src/tests or feature folders outside entrypoints.
+Do not place test files inside `src/entrypoints`. Keep tests under `src/tests` or feature folders outside entrypoints.
 
 ### TypeScript cannot find chrome
 
-Ensure dev dependency @types/chrome is installed:
+Ensure `@types/chrome` is installed:
 
 ```bash
 pnpm add -D @types/chrome

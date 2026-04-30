@@ -68,6 +68,12 @@ describe('background setup', () => {
         },
         runtime: {
           onInstalled,
+          onMessage: {
+            addListener: vi.fn(),
+          },
+        },
+        windows: {
+          getCurrent: vi.fn(),
         },
         alarms: {
           onAlarm,
