@@ -16,11 +16,11 @@
   },
   "dependencies": {
     "dexie": "^4.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tldts": "^7.0.27",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tldts": "^7.0.30",
     "zod": "^3.24.0",
-    "zustand": "^5.0.0"
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
